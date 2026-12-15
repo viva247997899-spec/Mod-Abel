@@ -628,9 +628,9 @@ class RoleSelect(discord.ui.Select):
         )
 
         title = (
-            "â¬†ï¸ Member Promoted"
+            "⬆️ Member Promoted"
             if self.action == "promote"
-            else "â¬‡ï¸ Member Demoted"
+            else "⬇️ Member Demoted"
         )
 
         embed = discord.Embed(
@@ -810,7 +810,7 @@ async def open_rank_menu(source, member, action, reason):
 
         roles = get_promote_roles(member)
 
-        title = "â¬†ï¸ Promote Member"
+        title = "⬆️ Promote Member"
 
         description = (
             f"Choose the new rank for **{member.display_name}**.\n\n"
@@ -821,7 +821,7 @@ async def open_rank_menu(source, member, action, reason):
 
         roles = get_demote_roles(member)
 
-        title = "â¬‡ï¸ Demote Member"
+        title = "⬇️ Demote Member"
 
         description = (
             f"Choose the new rank for **{member.display_name}**.\n\n"
@@ -2400,7 +2400,7 @@ async def warn_prefix(
     )
 
     await ctx.send(
-        f"âš ï¸ **{member}** received a warning.\n"
+        f"⚠️ **{member}** received a warning.\n"
         f"Reason: **{reason}**\n"
         f"Warnings: **{count}/{MAX_WARNINGS}**"
     )
@@ -2484,7 +2484,7 @@ async def warn_slash(
     )
 
     await interaction.response.send_message(
-        f"âš ï¸ **{member}** received a warning.\n"
+        f"⚠️ **{member}** received a warning.\n"
         f"Reason: **{reason}**\n"
         f"Warnings: **{count}/{MAX_WARNINGS}**"
     )
@@ -2532,7 +2532,7 @@ async def warnings_prefix(
         return
 
     embed = discord.Embed(
-        title=f"âš ï¸ Warnings — {member}",
+        title=f"⚠️ Warnings — {member}",
         color=discord.Color.orange()
     )
 
@@ -2593,7 +2593,7 @@ async def warnings_slash(
         return
 
     embed = discord.Embed(
-        title=f"âš ï¸ Warnings — {member}",
+        title=f"⚠️ Warnings — {member}",
         color=discord.Color.orange()
     )
 
@@ -3244,7 +3244,7 @@ async def slowmode_prefix(ctx, seconds: int):
         if seconds == 0:
             await ctx.send("✅ Slowmode has been disabled.")
         else:
-            await ctx.send(f"ðŸ¢ Slowmode set to **{seconds} seconds**.")
+            await ctx.send(f"🐢 Slowmode set to **{seconds} seconds**.")
     except discord.Forbidden:
         await ctx.send("âŒ I don't have permission to change this channel.")
     except discord.HTTPException as e:
@@ -3269,7 +3269,7 @@ async def slowmode_slash(
         if seconds == 0:
             result = f"✅ Slowmode disabled in {channel.mention}."
         else:
-            result = f"ðŸ¢ Slowmode in {channel.mention} set to **{seconds} seconds**."
+            result = f"🐢 Slowmode in {channel.mention} set to **{seconds} seconds**."
         await interaction.response.send_message(result)
     except discord.Forbidden:
         await interaction.response.send_message(
@@ -3325,7 +3325,7 @@ async def autorole_prefix(ctx, *, role_input: str = None):
         if role:
             await ctx.send(f"🤖 Current autorole: {role.mention}. Use `?autorole @role` to change it or `?autorole off` to disable it.")
         else:
-            await ctx.send("â„¹ï¸ Autorole is disabled. Use `?autorole @role` to configure it.")
+            await ctx.send("ℹ️ Autorole is disabled. Use `?autorole @role` to configure it.")
         return
 
     if role_input.lower().strip() in {"off", "disable", "none", "remove"}:
@@ -3376,7 +3376,7 @@ async def autorole_slash(
             )
         else:
             await interaction.response.send_message(
-                "â„¹ï¸ Autorole is disabled. Choose a role with `/autorole role`.",
+                "ℹ️ Autorole is disabled. Choose a role with `/autorole role`.",
                 ephemeral=True
             )
         return
@@ -3451,7 +3451,7 @@ def build_help_embed(prefix):
             field_name = title if part == 1 else f"{title} (continued {part})"
             embed.add_field(name=field_name, value="\n".join(chunk), inline=False)
 
-    add_chunked_fields("âŒ¨ï¸ Prefix commands", prefix_text)
+    add_chunked_fields("⌨️ Prefix commands", prefix_text)
     add_chunked_fields("⚡ Slash commands", slash_text)
     embed.set_footer(text="The command list updates automatically when commands are registered. Some commands require permissions.")
     return embed
@@ -4045,7 +4045,7 @@ class RolesPaginationView(discord.ui.View):
             for i, role in enumerate(page_roles)
         )
         embed = discord.Embed(
-            title=f"ðŸ›¡ï¸ Server Roles — {self.guild.name}",
+            title=f"🛡️ Server Roles — {self.guild.name}",
             description=description or "No roles found.",
             color=discord.Color.blurple()
         )
@@ -4062,12 +4062,12 @@ class RolesPaginationView(discord.ui.View):
         self.update_buttons()
         await interaction.response.edit_message(embed=self.make_embed(), view=self)
 
-    @discord.ui.button(label="Previous", emoji="â¬…ï¸", style=discord.ButtonStyle.secondary)
+    @discord.ui.button(label="Previous", emoji="⬅️", style=discord.ButtonStyle.secondary)
     async def previous_button(self, interaction: discord.Interaction, button: discord.ui.Button):
         self.page = max(0, self.page - 1)
         await self.refresh(interaction)
 
-    @discord.ui.button(label="Next", emoji="âž¡ï¸", style=discord.ButtonStyle.primary)
+    @discord.ui.button(label="Next", emoji="➡️", style=discord.ButtonStyle.primary)
     async def next_button(self, interaction: discord.Interaction, button: discord.ui.Button):
         self.page = min(self.total_pages() - 1, self.page + 1)
         await self.refresh(interaction)
@@ -4181,7 +4181,7 @@ async def on_raw_reaction_add(payload: discord.RawReactionActionEvent):
             lines.append(f"{medals[position]} **{position + 1}.** {mention}")
 
         result_embed = discord.Embed(
-            title=check_data.get("result_title", "â˜‘ï¸ ACTIVITY CHECK COMPLETE!"),
+            title=check_data.get("result_title", "☑️ ACTIVITY CHECK COMPLETE!"),
             description="\n".join(lines),
             color=discord.Color.green()
         )
@@ -4235,7 +4235,7 @@ async def activitycheck_slash(interaction: discord.Interaction):
     )
     ACTIVITY_CHECK_MESSAGES[message.id] = {
         "channel_id": interaction.channel.id,
-        "result_title": "â˜‘ï¸ ACTIVITY CHECK COMPLETE!"
+        "result_title": "☑️ ACTIVITY CHECK COMPLETE!"
     }
     ACTIVITY_CHECK_WINNERS[message.id] = []
 
@@ -4313,7 +4313,7 @@ async def activitycheckstaff_slash(interaction: discord.Interaction):
     )
     ACTIVITY_CHECK_MESSAGES[message.id] = {
         "channel_id": interaction.channel.id,
-        "result_title": "â˜‘ï¸ STAFF ACTIVITY CHECK COMPLETE!"
+        "result_title": "☑️ STAFF ACTIVITY CHECK COMPLETE!"
     }
     ACTIVITY_CHECK_WINNERS[message.id] = []
 
@@ -4444,7 +4444,7 @@ def make_giveaway_embed(
     )
 
     embed.add_field(
-        name="ðŸ† Winners",
+        name="🏆 Winners",
         value=str(winners_count),
         inline=True
     )
