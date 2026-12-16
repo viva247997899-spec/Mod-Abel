@@ -340,7 +340,7 @@ class MyBot(commands.Bot):
             print(f"✅ {len(synced)} global commands synced.")
 
         except Exception as e:
-            print(f"âŒ Slash command sync error: {e}")
+            print(f"❌ Slash command sync error: {e}")
 
 
 bot = MyBot(
@@ -588,7 +588,7 @@ class RoleSelect(discord.ui.Select):
 
         if interaction.user.id != self.authorized_user_id:
             await interaction.response.send_message(
-                "âŒ Only the person who opened this Promote/Demote menu can select a rank.",
+                "❌ Only the person who opened this Promote/Demote menu can select a rank.",
                 ephemeral=True
             )
             return
@@ -600,7 +600,7 @@ class RoleSelect(discord.ui.Select):
         if new_role is None:
 
             await interaction.response.send_message(
-                "âŒ That role no longer exists.",
+                "❌ That role no longer exists.",
                 ephemeral=True
             )
 
@@ -615,7 +615,7 @@ class RoleSelect(discord.ui.Select):
         if not success:
 
             await interaction.response.send_message(
-                f"âŒ {error}",
+                f"❌ {error}",
                 ephemeral=True
             )
 
@@ -690,13 +690,13 @@ class RolePanel(discord.ui.View):
 
         if interaction.user.id != self.authorized_user_id:
             await interaction.response.send_message(
-                "âŒ Only the person who opened this Promote/Demote menu can cancel it.",
+                "❌ Only the person who opened this Promote/Demote menu can cancel it.",
                 ephemeral=True
             )
             return
 
         await interaction.response.edit_message(
-            content="âŒ Rank change cancelled.",
+            content="❌ Rank change cancelled.",
             embed=None,
             view=None
         )
@@ -799,7 +799,7 @@ async def open_rank_menu(source, member, action, reason):
     )
 
     if requester.id == member.id:
-        message = "âŒ You cannot promote or demote yourself. Please select another member."
+        message = "❌ You cannot promote or demote yourself. Please select another member."
         if isinstance(source, discord.Interaction):
             await source.response.send_message(message, ephemeral=True)
         else:
@@ -831,9 +831,9 @@ async def open_rank_menu(source, member, action, reason):
     if not roles:
 
         message = (
-            "âŒ No higher ranks are available."
+            "❌ No higher ranks are available."
             if action == "promote"
-            else "âŒ No lower ranks are available."
+            else "❌ No lower ranks are available."
         )
 
         if isinstance(source, discord.Interaction):
@@ -1061,7 +1061,7 @@ async def ban_prefix(
     if target_id == ctx.author.id:
 
         await ctx.send(
-            "âŒ You cannot ban yourself."
+            "❌ You cannot ban yourself."
         )
 
         return
@@ -1071,7 +1071,7 @@ async def ban_prefix(
         if target == ctx.guild.me:
 
             await ctx.send(
-                "âŒ You cannot ban the bot."
+                "❌ You cannot ban the bot."
             )
 
             return
@@ -1079,7 +1079,7 @@ async def ban_prefix(
         if target.top_role >= ctx.guild.me.top_role:
 
             await ctx.send(
-                "âŒ I cannot ban this user because their highest "
+                "❌ I cannot ban this user because their highest "
                 "role is equal to or above mine."
             )
 
@@ -1105,19 +1105,19 @@ async def ban_prefix(
     except discord.NotFound:
 
         await ctx.send(
-            "âŒ That Discord user ID does not exist."
+            "❌ That Discord user ID does not exist."
         )
 
     except discord.Forbidden:
 
         await ctx.send(
-            "âŒ I don't have permission to ban that user."
+            "❌ I don't have permission to ban that user."
         )
 
     except discord.HTTPException as e:
 
         await ctx.send(
-            f"âŒ Discord rejected the ban: `{e}`"
+            f"❌ Discord rejected the ban: `{e}`"
         )
 
 
@@ -1141,7 +1141,7 @@ async def ban_slash(
     if member is None and user_id is None:
 
         await interaction.response.send_message(
-            "âŒ Select a member or enter a Discord user ID.",
+            "❌ Select a member or enter a Discord user ID.",
             ephemeral=True
         )
 
@@ -1150,7 +1150,7 @@ async def ban_slash(
     if member is not None and user_id is not None:
 
         await interaction.response.send_message(
-            "âŒ Use either a member or a user ID, not both.",
+            "❌ Use either a member or a user ID, not both.",
             ephemeral=True
         )
 
@@ -1166,7 +1166,7 @@ async def ban_slash(
         if not user_id.isdigit():
 
             await interaction.response.send_message(
-                "âŒ Invalid Discord user ID.",
+                "❌ Invalid Discord user ID.",
                 ephemeral=True
             )
 
@@ -1177,7 +1177,7 @@ async def ban_slash(
         if target_id == interaction.user.id:
 
             await interaction.response.send_message(
-                "âŒ You cannot ban yourself.",
+                "❌ You cannot ban yourself.",
                 ephemeral=True
             )
 
@@ -1191,7 +1191,7 @@ async def ban_slash(
     if target_id == interaction.user.id:
 
         await interaction.response.send_message(
-            "âŒ You cannot ban yourself.",
+            "❌ You cannot ban yourself.",
             ephemeral=True
         )
 
@@ -1202,7 +1202,7 @@ async def ban_slash(
         if target == interaction.guild.me:
 
             await interaction.response.send_message(
-                "âŒ You cannot ban the bot.",
+                "❌ You cannot ban the bot.",
                 ephemeral=True
             )
 
@@ -1211,7 +1211,7 @@ async def ban_slash(
         if target.top_role >= interaction.guild.me.top_role:
 
             await interaction.response.send_message(
-                "âŒ I cannot ban this user because their highest "
+                "❌ I cannot ban this user because their highest "
                 "role is equal to or above mine.",
                 ephemeral=True
             )
@@ -1238,21 +1238,21 @@ async def ban_slash(
     except discord.NotFound:
 
         await interaction.response.send_message(
-            "âŒ That Discord user ID does not exist.",
+            "❌ That Discord user ID does not exist.",
             ephemeral=True
         )
 
     except discord.Forbidden:
 
         await interaction.response.send_message(
-            "âŒ I don't have permission to ban that user.",
+            "❌ I don't have permission to ban that user.",
             ephemeral=True
         )
 
     except discord.HTTPException as e:
 
         await interaction.response.send_message(
-            f"âŒ Discord rejected the ban: `{e}`",
+            f"❌ Discord rejected the ban: `{e}`",
             ephemeral=True
         )
 
@@ -1273,7 +1273,7 @@ async def kick_prefix(
     if member == ctx.author:
 
         await ctx.send(
-            "âŒ You cannot kick yourself."
+            "❌ You cannot kick yourself."
         )
 
         return
@@ -1292,7 +1292,7 @@ async def kick_prefix(
     except discord.Forbidden:
 
         await ctx.send(
-            "âŒ I don't have permission to kick that user."
+            "❌ I don't have permission to kick that user."
         )
 
 
@@ -1314,7 +1314,7 @@ async def kick_slash(
     if member == interaction.user:
 
         await interaction.response.send_message(
-            "âŒ You cannot kick yourself.",
+            "❌ You cannot kick yourself.",
             ephemeral=True
         )
 
@@ -1334,7 +1334,7 @@ async def kick_slash(
     except discord.Forbidden:
 
         await interaction.response.send_message(
-            "âŒ I don't have permission to kick that user.",
+            "❌ I don't have permission to kick that user.",
             ephemeral=True
         )
 
@@ -1360,13 +1360,13 @@ async def unban_prefix(ctx, user_id: int):
     except discord.NotFound:
 
         await ctx.send(
-            "âŒ User is not banned or does not exist."
+            "❌ User is not banned or does not exist."
         )
 
     except discord.Forbidden:
 
         await ctx.send(
-            "âŒ I don't have permission to unban that user."
+            "❌ I don't have permission to unban that user."
         )
 
 
@@ -1395,21 +1395,21 @@ async def unban_slash(interaction, user_id: str):
     except ValueError:
 
         await interaction.response.send_message(
-            "âŒ Invalid user ID.",
+            "❌ Invalid user ID.",
             ephemeral=True
         )
 
     except discord.NotFound:
 
         await interaction.response.send_message(
-            "âŒ User is not banned or does not exist.",
+            "❌ User is not banned or does not exist.",
             ephemeral=True
         )
 
     except discord.Forbidden:
 
         await interaction.response.send_message(
-            "âŒ I don't have permission to unban that user.",
+            "❌ I don't have permission to unban that user.",
             ephemeral=True
         )
 
@@ -1468,7 +1468,7 @@ async def setnick_prefix(
     nickname = nickname.strip()
     if len(nickname) >= 2 and (
         (nickname[0] == nickname[-1] and nickname[0] in ('"', "'"))
-        or (nickname[0] == 'â€œ' and nickname[-1] == 'â€')
+        or (nickname[0] == '“' and nickname[-1] == '”')
     ):
         nickname = nickname[1:-1].strip()
 
@@ -1479,7 +1479,7 @@ async def setnick_prefix(
 
     if not success:
 
-        await ctx.send(f"âŒ {error}")
+        await ctx.send(f"❌ {error}")
         return
 
     await ctx.send(
@@ -1510,7 +1510,7 @@ async def setnick_slash(
     if not success:
 
         await interaction.response.send_message(
-            f"âŒ {error}",
+            f"❌ {error}",
             ephemeral=True
         )
 
@@ -1540,7 +1540,7 @@ async def purge_prefix(ctx, amount: int):
     if amount < 1 or amount > 100:
 
         await ctx.send(
-            "âŒ Amount must be between 1 and 100."
+            "❌ Amount must be between 1 and 100."
         )
 
         return
@@ -1574,7 +1574,7 @@ async def purge_slash(interaction, amount: int):
     if amount < 1 or amount > 100:
 
         await interaction.response.send_message(
-            "âŒ Amount must be between 1 and 100.",
+            "❌ Amount must be between 1 and 100.",
             ephemeral=True
         )
 
@@ -1604,7 +1604,7 @@ async def prefix_prefix(ctx, new_prefix: str):
     if len(new_prefix) > 5:
 
         await ctx.send(
-            "âŒ Prefix must be 5 characters or less."
+            "❌ Prefix must be 5 characters or less."
         )
 
         return
@@ -1635,7 +1635,7 @@ async def prefix_slash(
     if len(new_prefix) > 5:
 
         await interaction.response.send_message(
-            "âŒ Prefix must be 5 characters or less.",
+            "❌ Prefix must be 5 characters or less.",
             ephemeral=True
         )
 
@@ -1955,7 +1955,7 @@ async def aset_prefix(
     if period is None:
 
         await ctx.send(
-            "âŒ Period must be `today`, `week`, `month` or `total`."
+            "❌ Period must be `today`, `week`, `month` or `total`."
         )
 
         return
@@ -1963,7 +1963,7 @@ async def aset_prefix(
     if amount < 0:
 
         await ctx.send(
-            "âŒ Amount cannot be negative."
+            "❌ Amount cannot be negative."
         )
 
         return
@@ -2005,7 +2005,7 @@ async def aset_slash(
     if period is None:
 
         await interaction.response.send_message(
-            "âŒ Period must be `today`, `week`, `month` or `total`.",
+            "❌ Period must be `today`, `week`, `month` or `total`.",
             ephemeral=True
         )
 
@@ -2014,7 +2014,7 @@ async def aset_slash(
     if amount < 0:
 
         await interaction.response.send_message(
-            "âŒ Amount cannot be negative.",
+            "❌ Amount cannot be negative.",
             ephemeral=True
         )
 
@@ -2078,7 +2078,7 @@ async def adesable_prefix(ctx):
     )
 
     await ctx.send(
-        "â›” Message activity counting is now **disabled**."
+        "⛔ Message activity counting is now **disabled**."
     )
 
 
@@ -2095,7 +2095,7 @@ async def adesable_slash(interaction):
     )
 
     await interaction.response.send_message(
-        "â›” Message activity counting is now **disabled**."
+        "⛔ Message activity counting is now **disabled**."
     )
 
 
@@ -2124,14 +2124,14 @@ async def set_afk(source, member, reason):
             if isinstance(source, discord.Interaction):
 
                 await source.response.send_message(
-                    "âŒ You are already AFK.",
+                    "❌ You are already AFK.",
                     ephemeral=True
                 )
 
             else:
 
                 await source.send(
-                    "âŒ You are already AFK."
+                    "❌ You are already AFK."
                 )
 
             return
@@ -2294,7 +2294,7 @@ class AFKMessageView(discord.ui.View):
         if interaction.user.id != self.sender_id:
 
             await interaction.response.send_message(
-                "âŒ Only the person who mentioned the AFK user can use this button.",
+                "❌ Only the person who mentioned the AFK user can use this button.",
                 ephemeral=True
             )
 
@@ -2360,7 +2360,7 @@ async def warn_prefix(
     if member == ctx.author:
 
         await ctx.send(
-            "âŒ You cannot warn yourself."
+            "❌ You cannot warn yourself."
         )
 
         return
@@ -2368,7 +2368,7 @@ async def warn_prefix(
     if member.bot:
 
         await ctx.send(
-            "âŒ You cannot warn a bot."
+            "❌ You cannot warn a bot."
         )
 
         return
@@ -2400,7 +2400,7 @@ async def warn_prefix(
     )
 
     await ctx.send(
-        f"⚠️ **{member}** received a warning.\n"
+        f"⚠️ **{member}** received a warning.\n"
         f"Reason: **{reason}**\n"
         f"Warnings: **{count}/{MAX_WARNINGS}**"
     )
@@ -2442,7 +2442,7 @@ async def warn_slash(
     if member == interaction.user:
 
         await interaction.response.send_message(
-            "âŒ You cannot warn yourself.",
+            "❌ You cannot warn yourself.",
             ephemeral=True
         )
 
@@ -2451,7 +2451,7 @@ async def warn_slash(
     if member.bot:
 
         await interaction.response.send_message(
-            "âŒ You cannot warn a bot.",
+            "❌ You cannot warn a bot.",
             ephemeral=True
         )
 
@@ -2484,7 +2484,7 @@ async def warn_slash(
     )
 
     await interaction.response.send_message(
-        f"⚠️ **{member}** received a warning.\n"
+        f"⚠️ **{member}** received a warning.\n"
         f"Reason: **{reason}**\n"
         f"Warnings: **{count}/{MAX_WARNINGS}**"
     )
@@ -2532,7 +2532,7 @@ async def warnings_prefix(
         return
 
     embed = discord.Embed(
-        title=f"⚠️ Warnings — {member}",
+        title=f"⚠️ Warnings — {member}",
         color=discord.Color.orange()
     )
 
@@ -2593,7 +2593,7 @@ async def warnings_slash(
         return
 
     embed = discord.Embed(
-        title=f"⚠️ Warnings — {member}",
+        title=f"⚠️ Warnings — {member}",
         color=discord.Color.orange()
     )
 
@@ -2737,7 +2737,7 @@ async def mute_prefix(
     if member == ctx.author:
 
         await ctx.send(
-            "âŒ You cannot mute yourself."
+            "❌ You cannot mute yourself."
         )
 
         return
@@ -2747,7 +2747,7 @@ async def mute_prefix(
     if seconds is None:
 
         await ctx.send(
-            "âŒ Invalid duration. Examples: `10s`, `10m`, `1h`, `1d`, `1w`.\n"
+            "❌ Invalid duration. Examples: `10s`, `10m`, `1h`, `1d`, `1w`.\n"
             "Maximum: 28 days."
         )
 
@@ -2769,7 +2769,7 @@ async def mute_prefix(
     except discord.Forbidden:
 
         await ctx.send(
-            "âŒ I don't have permission to mute that user."
+            "❌ I don't have permission to mute that user."
         )
 
 
@@ -2793,7 +2793,7 @@ async def mute_slash(
     if member == interaction.user:
 
         await interaction.response.send_message(
-            "âŒ You cannot mute yourself.",
+            "❌ You cannot mute yourself.",
             ephemeral=True
         )
 
@@ -2804,7 +2804,7 @@ async def mute_slash(
     if seconds is None:
 
         await interaction.response.send_message(
-            "âŒ Invalid duration. Maximum is 28 days.",
+            "❌ Invalid duration. Maximum is 28 days.",
             ephemeral=True
         )
 
@@ -2826,7 +2826,7 @@ async def mute_slash(
     except discord.Forbidden:
 
         await interaction.response.send_message(
-            "âŒ I don't have permission to mute that user.",
+            "❌ I don't have permission to mute that user.",
             ephemeral=True
         )
 
@@ -2856,7 +2856,7 @@ async def unmute_prefix(
     except discord.Forbidden:
 
         await ctx.send(
-            "âŒ I don't have permission to unmute that user."
+            "❌ I don't have permission to unmute that user."
         )
 
 
@@ -2887,7 +2887,7 @@ async def unmute_slash(
     except discord.Forbidden:
 
         await interaction.response.send_message(
-            "âŒ I don't have permission to unmute that user.",
+            "❌ I don't have permission to unmute that user.",
             ephemeral=True
         )
 
@@ -2921,10 +2921,10 @@ async def promote_prefix(ctx, member: discord.Member, *, reason: str):
         return
     reason = reason.strip()
     if not reason:
-        await ctx.send("? You must provide a reason for this promotion.")
+        await ctx.send("❌ You must provide a reason for this promotion.")
         return
     if len(reason) > 500:
-        await ctx.send("? The reason must be 500 characters or fewer.")
+        await ctx.send("❌ The reason must be 500 characters or fewer.")
         return
     await open_rank_menu(ctx, member, "promote", reason)
 
@@ -2935,10 +2935,10 @@ async def promote_prefix(ctx, member: discord.Member, *, reason: str):
 async def promote_slash(interaction, member: discord.Member, reason: str):
     reason = reason.strip()
     if not reason:
-        await interaction.response.send_message("? You must provide a reason for this promotion.", ephemeral=True)
+        await interaction.response.send_message("❌ You must provide a reason for this promotion.", ephemeral=True)
         return
     if len(reason) > 500:
-        await interaction.response.send_message("? The reason must be 500 characters or fewer.", ephemeral=True)
+        await interaction.response.send_message("❌ The reason must be 500 characters or fewer.", ephemeral=True)
         return
     await open_rank_menu(interaction, member, "promote", reason)
 
@@ -2950,10 +2950,10 @@ async def demote_prefix(ctx, member: discord.Member, *, reason: str):
         return
     reason = reason.strip()
     if not reason:
-        await ctx.send("? You must provide a reason for this demotion.")
+        await ctx.send("❌ You must provide a reason for this demotion.")
         return
     if len(reason) > 500:
-        await ctx.send("? The reason must be 500 characters or fewer.")
+        await ctx.send("❌ The reason must be 500 characters or fewer.")
         return
     await open_rank_menu(ctx, member, "demote", reason)
 
@@ -2964,10 +2964,10 @@ async def demote_prefix(ctx, member: discord.Member, *, reason: str):
 async def demote_slash(interaction, member: discord.Member, reason: str):
     reason = reason.strip()
     if not reason:
-        await interaction.response.send_message("? You must provide a reason for this demotion.", ephemeral=True)
+        await interaction.response.send_message("❌ You must provide a reason for this demotion.", ephemeral=True)
         return
     if len(reason) > 500:
-        await interaction.response.send_message("? The reason must be 500 characters or fewer.", ephemeral=True)
+        await interaction.response.send_message("❌ The reason must be 500 characters or fewer.", ephemeral=True)
         return
     await open_rank_menu(interaction, member, "demote", reason)
 
@@ -2982,10 +2982,10 @@ async def role_prefix(ctx, action: str, *, arguments: str):
     if action == "create":
         role_name = arguments.strip().strip('"').strip("'")
         if not role_name:
-            await ctx.send("âŒ Usage: `?role create Role Name`")
+            await ctx.send("❌ Usage: `?role create Role Name`")
             return
         if len(role_name) > 100:
-            await ctx.send("âŒ Role names must be 100 characters or fewer.")
+            await ctx.send("❌ Role names must be 100 characters or fewer.")
             return
         try:
             created_role = await ctx.guild.create_role(
@@ -2997,30 +2997,30 @@ async def role_prefix(ctx, action: str, *, arguments: str):
                 allowed_mentions=discord.AllowedMentions.none()
             )
         except discord.Forbidden:
-            await ctx.send("âŒ I don't have permission to create roles.")
+            await ctx.send("❌ I don't have permission to create roles.")
         return
 
     if action not in ("add", "remove"):
         await ctx.send(
-            "âŒ Use `?role create Role Name`, `?role add @user @role`, "
+            "❌ Use `?role create Role Name`, `?role add @user @role`, "
             "or `?role remove @user @role`."
         )
         return
 
     parts = arguments.split(maxsplit=1)
     if len(parts) != 2:
-        await ctx.send("âŒ Usage: `?role add @user @role` or `?role remove @user @role`.")
+        await ctx.send("❌ Usage: `?role add @user @role` or `?role remove @user @role`.")
         return
 
     try:
         member = await commands.MemberConverter().convert(ctx, parts[0])
         role = await commands.RoleConverter().convert(ctx, parts[1])
     except commands.CommandError:
-        await ctx.send("âŒ Member or role not found.")
+        await ctx.send("❌ Member or role not found.")
         return
 
     if role >= ctx.guild.me.top_role:
-        await ctx.send("âŒ I cannot manage that role.")
+        await ctx.send("❌ I cannot manage that role.")
         return
 
     try:
@@ -3035,7 +3035,7 @@ async def role_prefix(ctx, action: str, *, arguments: str):
             allowed_mentions=discord.AllowedMentions.none()
         )
     except discord.Forbidden:
-        await ctx.send("âŒ I don't have permission to manage that role.")
+        await ctx.send("❌ I don't have permission to manage that role.")
 
 
 # =========================================================
@@ -3056,7 +3056,7 @@ async def role_create_slash(interaction: discord.Interaction, name: str):
     name = name.strip()
     if not name or len(name) > 100:
         await interaction.response.send_message(
-            "âŒ Role names must contain 1â€“100 characters.", ephemeral=True
+            "❌ Role names must contain 1–100 characters.", ephemeral=True
         )
         return
     try:
@@ -3071,7 +3071,7 @@ async def role_create_slash(interaction: discord.Interaction, name: str):
         )
     except discord.Forbidden:
         await interaction.response.send_message(
-            "âŒ I don't have permission to create roles.", ephemeral=True
+            "❌ I don't have permission to create roles.", ephemeral=True
         )
 
 
@@ -3080,7 +3080,7 @@ async def role_create_slash(interaction: discord.Interaction, name: str):
 @app_commands.check(app_has_permissions_or_owner(manage_roles=True))
 async def role_add_slash(interaction, member: discord.Member, role: discord.Role):
     if role >= interaction.guild.me.top_role:
-        await interaction.response.send_message("âŒ I cannot manage that role.", ephemeral=True)
+        await interaction.response.send_message("❌ I cannot manage that role.", ephemeral=True)
         return
     try:
         await member.add_roles(role, reason=f"Role added by {interaction.user}")
@@ -3089,7 +3089,7 @@ async def role_add_slash(interaction, member: discord.Member, role: discord.Role
             allowed_mentions=discord.AllowedMentions.none()
         )
     except discord.Forbidden:
-        await interaction.response.send_message("âŒ I don't have permission to manage that role.", ephemeral=True)
+        await interaction.response.send_message("❌ I don't have permission to manage that role.", ephemeral=True)
 
 
 @role_group.command(name="remove", description="Remove a role from a member.")
@@ -3097,7 +3097,7 @@ async def role_add_slash(interaction, member: discord.Member, role: discord.Role
 @app_commands.check(app_has_permissions_or_owner(manage_roles=True))
 async def role_remove_slash(interaction, member: discord.Member, role: discord.Role):
     if role >= interaction.guild.me.top_role:
-        await interaction.response.send_message("âŒ I cannot manage that role.", ephemeral=True)
+        await interaction.response.send_message("❌ I cannot manage that role.", ephemeral=True)
         return
     try:
         await member.remove_roles(role, reason=f"Role removed by {interaction.user}")
@@ -3106,7 +3106,7 @@ async def role_remove_slash(interaction, member: discord.Member, role: discord.R
             allowed_mentions=discord.AllowedMentions.none()
         )
     except discord.Forbidden:
-        await interaction.response.send_message("âŒ I don't have permission to manage that role.", ephemeral=True)
+        await interaction.response.send_message("❌ I don't have permission to manage that role.", ephemeral=True)
 
 
 bot.tree.add_command(role_group)
@@ -3140,9 +3140,9 @@ async def lock_prefix(ctx, *, reason="Channel locked by a moderator"):
         )
         await ctx.send("🔒 This channel has been locked.")
     except discord.Forbidden:
-        await ctx.send("âŒ I don't have permission to change this channel's permissions.")
+        await ctx.send("❌ I don't have permission to change this channel's permissions.")
     except discord.HTTPException as e:
-        await ctx.send(f"âŒ Discord rejected the change: `{e}`")
+        await ctx.send(f"❌ Discord rejected the change: `{e}`")
 
 
 @bot.tree.command(name="lock", description="Lock a channel so members cannot send messages.")
@@ -3166,12 +3166,12 @@ async def lock_slash(
         )
     except discord.Forbidden:
         await interaction.response.send_message(
-            "âŒ I don't have permission to change this channel's permissions.",
+            "❌ I don't have permission to change this channel's permissions.",
             ephemeral=True
         )
     except discord.HTTPException as e:
         await interaction.response.send_message(
-            f"âŒ Discord rejected the change: `{e}`",
+            f"❌ Discord rejected the change: `{e}`",
             ephemeral=True
         )
 
@@ -3188,9 +3188,9 @@ async def unlock_prefix(ctx, *, reason="Channel unlocked by a moderator"):
         )
         await ctx.send("🔓 This channel has been unlocked.")
     except discord.Forbidden:
-        await ctx.send("âŒ I don't have permission to change this channel's permissions.")
+        await ctx.send("❌ I don't have permission to change this channel's permissions.")
     except discord.HTTPException as e:
-        await ctx.send(f"âŒ Discord rejected the change: `{e}`")
+        await ctx.send(f"❌ Discord rejected the change: `{e}`")
 
 
 @bot.tree.command(name="unlock", description="Unlock a channel so members can send messages again.")
@@ -3214,12 +3214,12 @@ async def unlock_slash(
         )
     except discord.Forbidden:
         await interaction.response.send_message(
-            "âŒ I don't have permission to change this channel's permissions.",
+            "❌ I don't have permission to change this channel's permissions.",
             ephemeral=True
         )
     except discord.HTTPException as e:
         await interaction.response.send_message(
-            f"âŒ Discord rejected the change: `{e}`",
+            f"❌ Discord rejected the change: `{e}`",
             ephemeral=True
         )
 
@@ -3233,7 +3233,7 @@ async def unlock_slash(
 async def slowmode_prefix(ctx, seconds: int):
 
     if seconds < 0 or seconds > 21600:
-        await ctx.send("âŒ Slowmode must be between 0 and 21600 seconds (6 hours).")
+        await ctx.send("❌ Slowmode must be between 0 and 21600 seconds (6 hours).")
         return
 
     try:
@@ -3246,9 +3246,9 @@ async def slowmode_prefix(ctx, seconds: int):
         else:
             await ctx.send(f"🐢 Slowmode set to **{seconds} seconds**.")
     except discord.Forbidden:
-        await ctx.send("âŒ I don't have permission to change this channel.")
+        await ctx.send("❌ I don't have permission to change this channel.")
     except discord.HTTPException as e:
-        await ctx.send(f"âŒ Discord rejected the change: `{e}`")
+        await ctx.send(f"❌ Discord rejected the change: `{e}`")
 
 
 @bot.tree.command(name="slowmode", description="Set the channel slowmode delay in seconds.")
@@ -3273,12 +3273,12 @@ async def slowmode_slash(
         await interaction.response.send_message(result)
     except discord.Forbidden:
         await interaction.response.send_message(
-            "âŒ I don't have permission to change this channel.",
+            "❌ I don't have permission to change this channel.",
             ephemeral=True
         )
     except discord.HTTPException as e:
         await interaction.response.send_message(
-            f"âŒ Discord rejected the change: `{e}`",
+            f"❌ Discord rejected the change: `{e}`",
             ephemeral=True
         )
 
@@ -3325,7 +3325,7 @@ async def autorole_prefix(ctx, *, role_input: str = None):
         if role:
             await ctx.send(f"🤖 Current autorole: {role.mention}. Use `?autorole @role` to change it or `?autorole off` to disable it.")
         else:
-            await ctx.send("ℹ️ Autorole is disabled. Use `?autorole @role` to configure it.")
+            await ctx.send("ℹ️ Autorole is disabled. Use `?autorole @role` to configure it.")
         return
 
     if role_input.lower().strip() in {"off", "disable", "none", "remove"}:
@@ -3343,15 +3343,15 @@ async def autorole_prefix(ctx, *, role_input: str = None):
         role = discord.utils.get(ctx.guild.roles, name=role_input.strip())
 
     if role is None:
-        await ctx.send("âŒ Role not found. Mention a role, enter its ID, or use its exact name.")
+        await ctx.send("❌ Role not found. Mention a role, enter its ID, or use its exact name.")
         return
 
     if role.is_default() or role.managed:
-        await ctx.send("âŒ That role cannot be assigned automatically.")
+        await ctx.send("❌ That role cannot be assigned automatically.")
         return
 
     if ctx.guild.me and role >= ctx.guild.me.top_role:
-        await ctx.send("âŒ Put the bot's highest role above the autorole first.")
+        await ctx.send("❌ Put the bot's highest role above the autorole first.")
         return
 
     set_autorole(ctx.guild.id, role.id)
@@ -3376,21 +3376,21 @@ async def autorole_slash(
             )
         else:
             await interaction.response.send_message(
-                "ℹ️ Autorole is disabled. Choose a role with `/autorole role`.",
+                "ℹ️ Autorole is disabled. Choose a role with `/autorole role`.",
                 ephemeral=True
             )
         return
 
     if role.is_default() or role.managed:
         await interaction.response.send_message(
-            "âŒ That role cannot be assigned automatically.",
+            "❌ That role cannot be assigned automatically.",
             ephemeral=True
         )
         return
 
     if interaction.guild.me and role >= interaction.guild.me.top_role:
         await interaction.response.send_message(
-            "âŒ Put the bot's highest role above the autorole first.",
+            "❌ Put the bot's highest role above the autorole first.",
             ephemeral=True
         )
         return
@@ -3544,9 +3544,9 @@ async def on_member_join(member):
                     reason="Automatic role for new member"
                 )
         except discord.Forbidden:
-            print(f"âŒ I cannot assign autorole {autorole.name} in {member.guild.name}.")
+            print(f"❌ I cannot assign autorole {autorole.name} in {member.guild.name}.")
         except discord.HTTPException as e:
-            print(f"âŒ Autorole error: {e}")
+            print(f"❌ Autorole error: {e}")
 
     channel_id = get_welcome_channel(
         member.guild.id
@@ -3575,14 +3575,14 @@ async def on_member_join(member):
     except discord.Forbidden:
 
         print(
-            f"âŒ I cannot send welcome messages in #{channel.name} "
+            f"❌ I cannot send welcome messages in #{channel.name} "
             f"on {member.guild.name}."
         )
 
     except discord.HTTPException as e:
 
         print(
-            f"âŒ Welcome message error: {e}"
+            f"❌ Welcome message error: {e}"
         )
 
 
@@ -3620,14 +3620,14 @@ async def on_member_remove(member):
     except discord.Forbidden:
 
         print(
-            f"âŒ I cannot send leave messages in #{channel.name} "
+            f"❌ I cannot send leave messages in #{channel.name} "
             f"on {member.guild.name}."
         )
 
     except discord.HTTPException as e:
 
         print(
-            f"âŒ Leave message error: {e}"
+            f"❌ Leave message error: {e}"
         )
 
 
@@ -3840,7 +3840,7 @@ async def on_command_error(ctx, error):
     ):
 
         await ctx.send(
-            "âŒ You don't have permission to use this command."
+            "❌ You don't have permission to use this command."
         )
 
         return
@@ -3851,7 +3851,7 @@ async def on_command_error(ctx, error):
     ):
 
         await ctx.send(
-            "âŒ You're missing a required argument."
+            "❌ You're missing a required argument."
         )
 
         return
@@ -3862,7 +3862,7 @@ async def on_command_error(ctx, error):
     ):
 
         await ctx.send(
-            "âŒ Member not found."
+            "❌ Member not found."
         )
 
         return
@@ -3873,7 +3873,7 @@ async def on_command_error(ctx, error):
     ):
 
         await ctx.send(
-            "âŒ Role not found."
+            "❌ Role not found."
         )
 
         return
@@ -3884,7 +3884,7 @@ async def on_command_error(ctx, error):
     ):
 
         await ctx.send(
-            "âŒ Invalid member or Discord user ID."
+            "❌ Invalid member or Discord user ID."
         )
 
         return
@@ -3999,14 +3999,14 @@ async def say_slash(interaction: discord.Interaction, message: str):
     # Only the configured owner can use this command.
     if interaction.user.id != OWNER_USER_ID:
         await interaction.response.send_message(
-            "âŒ Only the bot owner can use this command.",
+            "❌ Only the bot owner can use this command.",
             ephemeral=True
         )
         return
 
     if interaction.channel is None:
         await interaction.response.send_message(
-            "âŒ I can't send a message in this channel.",
+            "❌ I can't send a message in this channel.",
             ephemeral=True
         )
         return
@@ -4050,7 +4050,7 @@ class RolesPaginationView(discord.ui.View):
             color=discord.Color.blurple()
         )
         embed.set_footer(
-            text=f"Page {self.page + 1}/{self.total_pages()} â€¢ {len(self.roles)} roles"
+            text=f"Page {self.page + 1}/{self.total_pages()} • {len(self.roles)} roles"
         )
         return embed
 
@@ -4083,7 +4083,7 @@ def build_roles_ui(guild):
 @bot.command(name="roles")
 async def roles_prefix(ctx):
     if ctx.guild is None:
-        await ctx.send("âŒ This command can only be used in a server.")
+        await ctx.send("❌ This command can only be used in a server.")
         return
 
     embed, view = build_roles_ui(ctx.guild)
@@ -4101,7 +4101,7 @@ async def roles_prefix(ctx):
 async def roles_slash(interaction: discord.Interaction):
     if interaction.guild is None:
         await interaction.response.send_message(
-            "âŒ This command can only be used in a server.",
+            "❌ This command can only be used in a server.",
             ephemeral=True
         )
         return
@@ -4199,7 +4199,7 @@ async def on_raw_reaction_add(payload: discord.RawReactionActionEvent):
 async def activitycheck_slash(interaction: discord.Interaction):
     if interaction.guild is None or interaction.channel is None:
         await interaction.response.send_message(
-            "âŒ This command can only be used in a server.",
+            "❌ This command can only be used in a server.",
             ephemeral=True
         )
         return
@@ -4217,7 +4217,7 @@ async def activitycheck_slash(interaction: discord.Interaction):
         authorized = interaction.user.guild_permissions.administrator
     if not authorized:
         await interaction.response.send_message(
-            "âŒ You don't have permission to use this command.",
+            "❌ You don't have permission to use this command.",
             ephemeral=True
         )
         return
@@ -4253,7 +4253,7 @@ async def activitycheck_slash(interaction: discord.Interaction):
 async def activitycheckstaff_slash(interaction: discord.Interaction):
     if interaction.guild is None or interaction.channel is None:
         await interaction.response.send_message(
-            "âŒ This command can only be used in a server.",
+            "❌ This command can only be used in a server.",
             ephemeral=True
         )
         return
@@ -4280,7 +4280,7 @@ async def activitycheckstaff_slash(interaction: discord.Interaction):
 
     if not authorized:
         await interaction.response.send_message(
-            "âŒ You don't have permission to use this command.",
+            "❌ You don't have permission to use this command.",
             ephemeral=True
         )
         return
@@ -4294,7 +4294,7 @@ async def activitycheckstaff_slash(interaction: discord.Interaction):
     )
     if staff_role is None:
         await interaction.response.send_message(
-            "âŒ I couldn't find a role named Staff Team. Please check the role name.",
+            "❌ I couldn't find a role named Staff Team. Please check the role name.",
             ephemeral=True
         )
         return
@@ -4332,6 +4332,7 @@ async def activitycheckstaff_slash(interaction: discord.Interaction):
 
 GIVEAWAY_DB = "giveaways.db"
 GIVEAWAY_ASSISTANT_ROLE_ID = 1545089488227795035
+GIVEAWAY_AUTHORIZED_ROLE_ID = 1582795389122121819
 GIVEAWAY_HOME_GUILD_ID = 1525302300615118980
 
 
@@ -4389,12 +4390,19 @@ def giveaway_authorized(interaction):
         if interaction.user.id == OWNER_USER_ID:
             return True
 
+        allowed_roles = {
+            GIVEAWAY_ASSISTANT_ROLE_ID,
+            GIVEAWAY_AUTHORIZED_ROLE_ID
+        }
+
         return any(
-            role.id == GIVEAWAY_ASSISTANT_ROLE_ID
+            role.id in allowed_roles
             for role in getattr(interaction.user, "roles", [])
         )
 
     return interaction.user.guild_permissions.administrator
+
+
 
 
 def giveaway_manage_participants_authorized(interaction):
@@ -4466,7 +4474,7 @@ def make_giveaway_embed(
         )
     else:
         embed.add_field(
-            name="â° Ends",
+            name="⏰ Ends",
             value=f"<t:{int(ends_at)}:R>",
             inline=False
         )
@@ -5121,14 +5129,14 @@ async def endgiveaway_slash(
 ):
     if not giveaway_authorized(interaction):
         await interaction.response.send_message(
-            "âŒ You don't have permission to end giveaways.",
+            "❌ You don't have permission to end giveaways.",
             ephemeral=True
         )
         return
 
     if not message_id.isdigit():
         await interaction.response.send_message(
-            "âŒ Enter a valid message ID.",
+            "❌ Enter a valid message ID.",
             ephemeral=True
         )
         return
@@ -5141,14 +5149,14 @@ async def endgiveaway_slash(
 
     if row is None or row[0] != interaction.guild.id:
         await interaction.response.send_message(
-            "âŒ Giveaway not found in this server.",
+            "❌ Giveaway not found in this server.",
             ephemeral=True
         )
         return
 
     if row[1] != "active":
         await interaction.response.send_message(
-            "âŒ This giveaway has already ended.",
+            "❌ This giveaway has already ended.",
             ephemeral=True
         )
         return
@@ -5173,14 +5181,14 @@ async def reroll_slash(
 ):
     if not giveaway_authorized(interaction):
         await interaction.response.send_message(
-            "âŒ You don't have permission to reroll giveaways.",
+            "❌ You don't have permission to reroll giveaways.",
             ephemeral=True
         )
         return
 
     if not message_id.isdigit():
         await interaction.response.send_message(
-            "âŒ Enter a valid message ID.",
+            "❌ Enter a valid message ID.",
             ephemeral=True
         )
         return
@@ -5196,14 +5204,14 @@ async def reroll_slash(
 
         if row is None or row[0] != interaction.guild.id:
             await interaction.response.send_message(
-                "âŒ Giveaway not found in this server.",
+                "❌ Giveaway not found in this server.",
                 ephemeral=True
             )
             return
 
         if row[5] != "ended":
             await interaction.response.send_message(
-                "âŒ End the giveaway before rerolling.",
+                "❌ End the giveaway before rerolling.",
                 ephemeral=True
             )
             return
@@ -5226,7 +5234,7 @@ async def reroll_slash(
 
         if not candidates:
             await interaction.response.send_message(
-                "âŒ There are no new eligible participants for a reroll.",
+                "❌ There are no new eligible participants for a reroll.",
                 ephemeral=True
             )
             return
