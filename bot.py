@@ -1003,6 +1003,83 @@ async def poll_slash(
                 "Could not create the poll. Check the bot's Send Polls permission.",
                 ephemeral=True
             )
+
+@bot.tree.command(
+    name="endpoll",
+    description="End an active Discord poll."
+)
+@app_commands.default_permissions(manage_messages=True)
+@app_commands.describe(
+    message_id="ID of the message containing the poll"
+)
+async def endpoll_slash(
+    interaction: discord.Interaction,
+    message_id: str
+):
+    if interaction.guild is None:
+        await interaction.response.send_message(
+            "This command can only be used in a server.",
+            ephemeral=True
+        )
+        return
+
+    if not interaction.permissions.manage_messages:
+        await interaction.response.send_message(
+            "You need the Manage Messages permission.",
+            ephemeral=True
+        )
+        return
+
+    if not interaction.app_permissions.manage_messages:
+        await interaction.response.send_message(
+            "I need the Manage Messages permission to end polls.",
+            ephemeral=True
+        )
+        return
+
+    if not message_id.isdigit():
+        await interaction.response.send_message(
+            "Please provide a valid message ID.",
+            ephemeral=True
+        )
+        return
+
+    try:
+        message = await interaction.channel.fetch_message(int(message_id))
+
+        if message.poll is None:
+            await interaction.response.send_message(
+                "That message does not contain a Discord poll.",
+                ephemeral=True
+            )
+            return
+
+        await message.end_poll()
+
+        await interaction.response.send_message(
+            "Successfully ended the poll!",
+            ephemeral=True
+        )
+
+    except discord.NotFound:
+        await interaction.response.send_message(
+            "Message not found in this channel.",
+            ephemeral=True
+        )
+
+    except discord.Forbidden:
+        await interaction.response.send_message(
+            "I don't have permission to access or end this poll.",
+            ephemeral=True
+        )
+
+    except discord.HTTPException:
+        await interaction.response.send_message(
+            "Could not end the poll. It may have already ended.",
+            ephemeral=True
+        )
+
+
 # =========================================================
 # BAN
 # =========================================================
